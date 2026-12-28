@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mariadb-fulltext-vi"
+version = "0.1.0"
+description = "Vietnamese full-text search helpers for MariaDB: normalisation, stopwords, syllable shingles and MATCH ... AGAINST query builder."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Nguyen Thanh An" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["mariadb", "fulltext", "vietnamese", "search", "innodb"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Natural Language :: Vietnamese",
+  "Topic :: Database",
+  "Topic :: Text Processing :: Linguistic",
+  "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pymysql>=1.1", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+mariadb-ftvi = "mariadb_fulltext_vi.cli:main"
+
+[project.urls]
+Source = "https://github.com/thanhan92f1/mariadb-fulltext-vi"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mariadb_fulltext_vi = ["py.typed"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "src"]
+addopts = "--doctest-modules --import-mode=importlib"
+markers = ["integration: needs a MariaDB server (MARIADB_HOST)"]
